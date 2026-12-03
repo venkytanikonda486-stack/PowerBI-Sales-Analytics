@@ -8,9 +8,34 @@ jobs:
     runs-on: windows-latest
 
     steps:
-
       - name: Checkout repository
         uses: actions/checkout@v5
+
+      - name: Validate GitHub secrets
+        shell: pwsh
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:AZURE_TENANT_ID)) {
+              Write-Error "AZURE_TENANT_ID is missing or empty"
+              exit 1
+          }
+
+          if ([string]::IsNullOrWhiteSpace($env:AZURE_CLIENT_ID)) {
+              Write-Error "AZURE_CLIENT_ID is missing or empty"
+              exit 1
+          }
+
+          if ([string]::IsNullOrWhiteSpace($env:AZURE_CLIENT_SECRET)) {
+              Write-Error "AZURE_CLIENT_SECRET is missing or empty"
+              exit 1
+          }
+
+          Write-Host "AZURE_TENANT_ID is available"
+          Write-Host "AZURE_CLIENT_ID is available"
+          Write-Host "AZURE_CLIENT_SECRET is available"
 
       - name: Install Az.Accounts
         shell: pwsh
