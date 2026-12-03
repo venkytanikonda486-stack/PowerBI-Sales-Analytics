@@ -18,11 +18,9 @@ Write-Host "========================================="
 Write-Host "PBIP Deployment to Microsoft Fabric"
 Write-Host "========================================="
 
-# Validate Workspace ID
-$workspaceGuid = [guid\]::Empty
-
-if (-not [guid\]::TryParse($WorkspaceId, [ref]$workspaceGuid)) {
-    throw "WorkspaceId is not a valid GUID."
+# Validate Workspace ID is provided
+if ([string]::IsNullOrWhiteSpace($WorkspaceId)) {
+    throw "WorkspaceId cannot be empty."
 }
 
 Write-Host "Target Workspace ID: $WorkspaceId"
