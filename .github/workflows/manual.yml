@@ -14,9 +14,9 @@ jobs:
       - name: Validate GitHub secrets
         shell: pwsh
         env:
-          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          TENANTID: ${{ secrets.AZURE_TENANT_ID }}
+          CLIENTID: ${{ secrets.AZURE_CLIENT_ID }}
+          CLIENTSECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
         run: |
           if ([string]::IsNullOrWhiteSpace($env:AZURE_TENANT_ID)) {
               Write-Error "AZURE_TENANT_ID is missing or empty"
@@ -45,9 +45,9 @@ jobs:
       - name: Deploy PBIP to Fabric
         shell: pwsh
         env:
-          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          TENANTID: ${{ secrets.AZURE_TENANT_ID }}
+          CLIENTID: ${{ secrets.AZURE_CLIENT_ID }}
+          CLIENTSECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
         run: |
           ./deploy.ps1 `
             -TenantId "$env:AZURE_TENANT_ID" `
