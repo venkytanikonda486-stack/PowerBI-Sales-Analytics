@@ -74,14 +74,8 @@ Connect-AzAccount `
     -Credential $credential `
     -WarningAction SilentlyContinue | Out-Null
 
-Write-Host "Service principal authenticated."
-
-# Acquire Fabric API access token
-$token = Get-AzAccessToken `
-    -ResourceUrl "https://api.fabric.microsoft.com"
-
-Set-FabricAuthToken `
-    -token $token.Token
+# Initialize Fabric authentication using the current Az context
+Set-FabricAuthToken
 
 Write-Host "Connected to Microsoft Fabric."
 
