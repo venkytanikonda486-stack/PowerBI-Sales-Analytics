@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["financials","Sheet1"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table financials
+ref table DateTableTemplate_a063ab23-9679-4be0-aa67-1a5ba651b180
+ref table LocalDateTable_e01c6db4-3d5f-4646-9bf7-90ed3b31a023
+ref table Sheet1
+ref table LocalDateTable_8766e083-35e4-4625-8261-b28e6cb55453
+
+ref cultureInfo en-US
+

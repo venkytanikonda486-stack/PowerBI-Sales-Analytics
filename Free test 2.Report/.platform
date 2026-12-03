@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Free test 2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9da49e34-315d-4bbd-b5c9-8f2dd3b111f9"
+  }
+}
